@@ -35,7 +35,7 @@ func Test_First(t *testing.T) {
 }
 
 func Test_Second(t *testing.T) {
-	secondExpected := int64(0)
+	secondExpected := int64(193050)
 	secondActual := second(data)
 	if secondExpected != secondActual {
 		t.Errorf("expected: %d, actual: %d", secondExpected, secondActual)
