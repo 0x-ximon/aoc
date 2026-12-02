@@ -1,7 +1,7 @@
 # Languages Used
 
 - Day 01: Go
-- Day 02:
+- Day 02: Python
 - Day 03:
 - Day 04:
 - Day 05:
