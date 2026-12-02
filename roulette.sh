@@ -1,6 +1,6 @@
 #!/bin/zsh
 
-# Array of the 16 specified programming languages
+# Array of the 12 specified programming languages
 languages=(
     "C"
     "C#"
