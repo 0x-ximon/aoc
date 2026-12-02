@@ -1,5 +1,3 @@
-import math
-
 from lib import first, second
 
 
