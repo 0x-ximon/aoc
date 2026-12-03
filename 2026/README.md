@@ -2,7 +2,7 @@
 
 - Day 01: Go
 - Day 02: Python
-- Day 03:
+- Day 03: Kotlin
 - Day 04:
 - Day 05:
 - Day 06:
