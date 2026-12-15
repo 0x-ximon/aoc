@@ -4,7 +4,7 @@
 - Day 02: Python
 - Day 03: Kotlin
 - Day 04: Java
-- Day 05:
+- Day 05: Swift
 - Day 06:
 - Day 07:
 - Day 08:
