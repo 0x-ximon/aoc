@@ -13,7 +13,7 @@ func testFirst() throws {
 
 @Test
 func testSecond() throws {
-    let secondExpected = 0
+    let secondExpected = 35_332_647
     let secondActual = app.lib.second(data: data)
     #expect(secondExpected == secondActual)
 }

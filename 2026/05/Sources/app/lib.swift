@@ -19,16 +19,67 @@ struct lib {
         let tokens = data[0].split(separator: " ").map(String.init)
         let operations = tokens.map(tokenizer)
 
-        let possibilities = traverse(operations: operations, state: 0, depth: 0)
-        result = possibilities.reduce(0) { total, value in total + value }
+        var possibilities = Set<Int>.init()
+        traverse(
+            operations: operations,
+            possibilities: &possibilities,
+            state: 0, depth: 0
+        )
 
+        result = possibilities.reduce(0) { total, value in total + value }
         return result
     }
 
     static func second(data: [String]) -> Int {
-        let result = 0
+        var result = 0
+
+        let tokens = data[0].split(separator: " ").map(String.init)
+        let operations = tokens.map(tokenizer)
+
+        result = explore(operations: operations, state: 0)
         return result
     }
+}
+
+func traverse(
+    operations: [(Operation, [Operand])],
+    possibilities: inout Set<Int>,
+    state: Int, depth: Int
+) {
+    if depth > 3 { return }
+    possibilities.insert(state)
+
+    for (operation, operands) in operations {
+        let state = transitioner(state: state, operation: operation, operands: operands)
+        traverse(
+            operations: operations,
+            possibilities: &possibilities,
+            state: state, depth: depth + 1,
+        )
+    }
+
+}
+
+func explore(operations: [(Operation, [Operand])], state: Int) -> Int {
+    var result = 0
+
+    var visited = Set<Int>.init()
+    var states = Array<Int>.init()
+
+    states.append(state)
+    while !states.isEmpty {
+        let state = states.removeFirst()
+        result += state
+
+        for (operation, operands) in operations {
+            let state = transitioner(state: state, operation: operation, operands: operands)
+            if visited.contains(state) || String(state).count > 4 { continue }
+            visited.insert(state)
+            states.append(state)
+        }
+    }
+
+    return result
 }
 
 func tokenizer(input: String) -> (Operation, [Operand]) {
@@ -107,22 +158,6 @@ func tokenizer(input: String) -> (Operation, [Operand]) {
     } else {
         fatalError("Could not convert: \(op)")
     }
-
-}
-
-func traverse(operations: [(Operation, [Operand])], state: Int, depth: Int) -> Set<Int> {
-    if depth > 3 { return [] }
-
-    var possibilities = Set<Int>.init()
-    possibilities.insert(state)
-
-    for (operation, operands) in operations {
-        let state = transitioner(state: state, operation: operation, operands: operands)
-        let traversed = traverse(operations: operations, state: state, depth: depth + 1)
-        for t in traversed { possibilities.insert(t) }
-    }
-
-    return possibilities
 }
 
 func transitioner(state: Int, operation: Operation, operands: [Operand]) -> Int {
